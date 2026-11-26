@@ -5,6 +5,9 @@
 #
 #   bash scripts/legacy-volume-export.sh <age1... recipient> [out dir]
 #
+# railway ssh hands its arguments to the remote shell as ONE command line (like
+# ssh), so each remote command below is a single quoted string, never `sh -c`.
+#
 # Needs: the Railway CLI, logged in (`railway login`) and linked to the project
 # (`railway link`), and `age` on PATH. The recipient is the PUBLIC key behind the
 # REIN_BACKUP_AGE_RECIPIENT repo secret -- the same key as the nightly dumps.
@@ -26,8 +29,12 @@ set -euo pipefail
 
 RECIPIENT=${1:-}
 OUT=${2:-.}
-SERVICE=${REIN_ENGINE_SERVICE:-rein-engine}
+SERVICE=${REIN_ENGINE_SERVICE:-rein}
 SRC=/data/engine
+# RAILWAY_SSH_KEY: a private key file to use instead of the CLI's auto-detect
+# (e.g. a passphrase-less key made only for this: ssh-keygen -t ed25519 -f ~/.ssh/railway_rein -N "").
+RSSH=(railway ssh --service "$SERVICE")
+[ -n "${RAILWAY_SSH_KEY:-}" ] && RSSH+=(-i "$RAILWAY_SSH_KEY")
 
 case "$RECIPIENT" in
   age1*) ;;
@@ -43,10 +50,10 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 echo "== $SERVICE: $SRC on the volume"
-railway ssh --service "$SERVICE" -- sh -c "du -sh $SRC && ls -la $SRC"
+"${RSSH[@]}" -- "du -sh $SRC && ls -la $SRC"
 
 echo "== tar + sha256 inside the container"
-remote_sum=$(railway ssh --service "$SERVICE" -- sh -c \
+remote_sum=$("${RSSH[@]}" -- \
   "tar czf /tmp/legacy.tgz -C /data engine && sha256sum /tmp/legacy.tgz | cut -d' ' -f1" | tr -d '\r\n ')
 case "$remote_sum" in
   [0-9a-f]*) [ ${#remote_sum} -eq 64 ] || { echo "bad remote sum: $remote_sum" >&2; exit 1; } ;;
@@ -54,7 +61,7 @@ case "$remote_sum" in
 esac
 
 echo "== transfer"
-railway ssh --service "$SERVICE" -- sh -c "base64 /tmp/legacy.tgz; rm -f /tmp/legacy.tgz" \
+"${RSSH[@]}" -- "base64 /tmp/legacy.tgz; rm -f /tmp/legacy.tgz" \
   | tr -d '\r' | base64 -d > "$tmp/$name"
 
 local_sum=$(sha256sum "$tmp/$name" | cut -d' ' -f1)
