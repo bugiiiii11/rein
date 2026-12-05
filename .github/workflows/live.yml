@@ -39,6 +39,15 @@ jobs:
     name: live (Base Sepolia)
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    # S116 (2026-12-05): a SCHEDULED failure must not mark main's head commit
+    # red. Railway's "Wait for CI" reads every check SUITE on that commit, and a
+    # failed Live run from two days earlier made it SKIP the deploy that a
+    # volume change needed -- the engine was offline for about an hour. With
+    # job-level continue-on-error the job's check RUN still shows failure (the
+    # red X and the Telegram alarm stay) while the suite and the workflow run
+    # conclude success (measured on a probe branch). Manual dispatches still
+    # fail normally.
+    continue-on-error: ${{ github.event_name == 'schedule' }}
     # A fork's PR must never reach these secrets, and a schedule only ever
     # runs on the default branch anyway.
     if: github.event_name != 'pull_request'
