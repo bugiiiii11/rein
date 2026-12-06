@@ -619,6 +619,14 @@ h1 .grad {
   text-transform: uppercase;
   color: var(--ink-faint);
 }
+.panel-foot .feed-link {
+  color: var(--accent-2);
+  border-bottom: 1px solid rgba(94, 227, 255, 0.4);
+  white-space: nowrap;
+}
+.panel-foot .feed-link:hover {
+  filter: brightness(1.2);
+}
 .panel-foot .chain {
   margin-left: auto;
   display: inline-flex;

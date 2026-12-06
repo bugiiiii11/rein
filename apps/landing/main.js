@@ -106,7 +106,7 @@
       .catch(unavailable);
   })();
 
-  /* ── Live feed loop ────────────────────────────────────────────────────── */
+  /* ── Example feed loop ─────────────────────────────────────────────────── */
   var feed = document.getElementById('feed');
   var panel = document.getElementById('feedPanel');
   if (!feed || !panel || reducedMotion) return;
