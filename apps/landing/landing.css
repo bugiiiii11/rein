@@ -1205,6 +1205,46 @@ h2 {
   color: var(--accent-2);
   border-color: rgba(94, 227, 255, 0.5);
 }
+.trust-limits {
+  padding: 26px 24px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--warn);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(12, 16, 24, 0.7), rgba(5, 8, 12, 0.7));
+  margin-top: 16px;
+}
+.trust-limits-lede {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-dim);
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+.trust-limits-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 32px;
+  margin-top: 18px;
+}
+.trust-limits-list li {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  text-wrap: pretty;
+}
+.trust-limits-list li:first-child {
+  grid-column: 1 / -1;
+}
+.trust-limits-list b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
 .quotes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2294,6 +2334,7 @@ h2 {
   }
   .proof-grid,
   .trust-provenance,
+  .trust-limits-list,
   .quotes {
     grid-template-columns: minmax(0, 1fr);
   }

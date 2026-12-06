@@ -405,6 +405,38 @@ app.<span class="tk-fn">use</span>(<span class="tk-fn">gateMiddleware</span>(gat
             <li><a href="https://www.npmjs.com/package/@reinconsole/mock-rails" target="_blank" rel="noopener">mock-rails</a></li>
           </ul>
         </div>
+        <div class="trust-limits reveal d1" id="limits">
+          <span class="proof-label">WHERE THE GUARD STOPS · TODAY</span>
+          <p class="trust-limits-lede">
+            A product that guards money should say what it does not do. These are Rein's limits today, in full in
+            <a class="inline-link" href="https://github.com/bugiiiii11/rein/blob/main/SECURITY.md#what-counts-as-a-vulnerability-here" target="_blank" rel="noopener">SECURITY.md</a>.
+          </p>
+          <ul class="trust-limits-list">
+            <li>
+              <b>No external audit yet.</b> The pre-mainnet review above was our own. No independent firm has audited
+              Rein; until one does, the code is public and yours to read.
+            </li>
+            <li>
+              <b>SDK mode detects; it does not prevent.</b> An agent that holds its own wallet key can pay around the
+              guard. Rein can flag that payment as shadow spend afterwards, but cannot stop it. To prevent it, use the
+              signer: the agent no longer holds the key, and the signer signs only what Rein allowed.
+            </li>
+            <li>
+              <b>Rate limits are capacity controls, not security.</b> They keep one noisy client from slowing everyone
+              down, and an attacker with many addresses gets past them. What an agent may spend is decided by its
+              policy, never by a rate limit.
+            </li>
+            <li>
+              <b>The signing key is a deployment secret.</b> The hosted engine signs decisions with a key held in its
+              host's secret store. Signing through a KMS or HSM, where the key never enters the process, is not
+              wired yet.
+            </li>
+            <li>
+              <b>One hosted engine, no failover.</b> If it cannot be reached, the guard does not pay: payments stop
+              rather than go through unchecked.
+            </li>
+          </ul>
+        </div>
         <div class="quotes">
           <figure class="quote reveal d1">
             <blockquote>“Installation was easy and every test passed.”</blockquote>

@@ -61,6 +61,15 @@ All on npm under [@reinconsole](https://www.npmjs.com/org/reinconsole), Node >=2
 - **Reconciliation**: the join between payments Rein allowed and settlements it was told about — "allowed but never settled", and its mirror "settled for more than allowed" (`overspent`).
 - **Network profile**: testnet or mainnet, enforced in the guard and the payer rather than in policy, because the engine maps Base and Base Sepolia onto one chain. A testnet-profile key never pays a mainnet 402.
 
+## Limits (today)
+
+- **No external audit yet.** The pre-mainnet security review was Rein's own; no independent firm has audited it. The code is public.
+- **SDK mode detects, it does not prevent.** An agent that holds its own wallet key can pay around the guard; Rein can flag that as shadow spend afterwards but cannot stop it. The signer prevents it: the agent no longer holds the key, and the signer signs only what Rein allowed.
+- **Rate limits are capacity controls, not a security boundary.** What an agent may spend is decided by its policy, never by a rate limit.
+- **The hosted engine's signing key is a deployment secret**, held in the host's secret store. KMS/HSM signing is not wired yet.
+- **One hosted engine, no failover.** If it cannot be reached, the guard does not pay.
+- Full detail: [SECURITY.md](https://github.com/bugiiiii11/rein/blob/main/SECURITY.md#what-counts-as-a-vulnerability-here).
+
 ## Optional
 
 - [Live ledger](https://app.reinconsole.com/api/status): The hosted console's link to the engine, including a 30-day reconciliation summary for Rein's own agents (`ledger.overspent` is the count of settlements above what was allowed).
