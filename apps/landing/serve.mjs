@@ -29,7 +29,7 @@ createServer(async (req, res) => {
     if (path === '' || path === '.') path = 'index.html';
     let file = join(root, path);
     if (!file.startsWith(root)) throw new Error('outside root');
-    // Vercel serves this directory with cleanUrls: /get-started is get-started.html.
+    // Cloudflare Pages serves clean URLs: /get-started is get-started.html.
     if (!extname(file)) await access(file).catch(() => { file += '.html'; });
     const body = await readFile(file);
     res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });

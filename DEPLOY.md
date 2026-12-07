@@ -6,8 +6,8 @@ stream from one Node process (`apps/console/server/standalone.ts`, entered throu
 `boot.ts`, which drops root first -- see "The fix that ships (S61)" below).
 
 Live at **app.reinconsole.com**. The landing page (`apps/landing`) deploys separately
-to Vercel at **reinconsole.com**, moving to Cloudflare Pages (S114, see "The landing on
-Cloudflare Pages" below).
+to Cloudflare Pages at **www.reinconsole.com** (see "The landing on Cloudflare Pages" below;
+Vercel hosted it until 2026-11-26 and was retired 2026-12-07).
 
 ## Build shape
 
@@ -46,7 +46,7 @@ is a rebuild nobody needed. It also survives Railway not honouring `!` at all, s
 `**` matches everything on its own.
 
 Left out, and why none of them can change the running process: markdown is prose (the
-one app that SERVES `.md` is `apps/landing`, which deploys on Vercel, not here),
+one app that SERVES `.md` is `apps/landing`, which deploys on Cloudflare Pages, not here),
 `.github/` is CI, `.claude/` is agent config, and `scripts/` holds the CI package
 smoke, which the root `build` script never runs.
 
@@ -1298,7 +1298,7 @@ than letting a unit test agree with itself.
 Project `rein` (`rein-7u7.pages.dev`), Git-connected to `bugiiiii11/rein`, branch `main`.
 Framework preset None, build command EMPTY, root directory `apps/landing`, output `.`, env
 `SKIP_DEPENDENCY_INSTALL=1` (the folder has a `package.json`; nothing to install). `_headers`
-mirrors the `headers` block of `vercel.json`; Pages does clean URLs by itself. `404.html` must
+sets the security and content-type headers; Pages does clean URLs by itself. `404.html` must
 exist: without it Pages answers any unknown path with `index.html` and status 200.
 
 - **"This project is disconnected from your Git account"** = Pages builds the commit it was
@@ -1309,7 +1309,7 @@ exist: without it Pages answers any unknown path with `index.html` and status 20
 - `apps/landing` is inside Railway's watch patterns (only `*.md` is skipped), so a landing
   change also redeploys the three Railway services; a docs-only push does not.
 - DNS move order: zone onto Cloudflare with every record copied and app/engine/vendor DNS
-  ONLY (Railway issues its own certificates), www and apex still pointing at Vercel; switch
+  ONLY (Railway issues its own certificates), www and apex still pointing at the old host; switch
   nameservers (DNSSEC off first); then add `www.reinconsole.com` as a Pages custom domain and
   redirect the apex to www.
 

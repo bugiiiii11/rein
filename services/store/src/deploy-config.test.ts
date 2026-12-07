@@ -407,7 +407,7 @@ describe('deploy configuration', () => {
     /**
      * The only things deliberately left out, and why none of them can change
      * the running process: docs are prose (the one app that SERVES markdown is
-     * apps/landing, which deploys on Vercel, not here), `.github/` is CI,
+     * apps/landing, which deploys on Cloudflare Pages, not here), `.github/` is CI,
      * `.claude/` is agent config, and `scripts/` holds operator tooling (the CI
      * package smoke, the backup export, the approval signer, and the S71 pilot
      * pair) -- none of which the root `build` script touches or the image runs.

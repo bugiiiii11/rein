@@ -1,5 +1,4 @@
-# Cloudflare Pages headers -- mirrors the "headers" block of vercel.json.
-# Keep the two in step until vercel.json is retired.
+# Cloudflare Pages headers for www.reinconsole.com.
 
 /*
   X-Content-Type-Options: nosniff
