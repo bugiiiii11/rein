@@ -43,7 +43,7 @@
                 "name": "Can I run Rein without trusting your servers?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Rein is MIT-licensed and needs no account. Install the packages from npm and check their provenance with npm audit signatures, run the persistent policy engine on your own machine, and verify its ed25519-signed, sha256-chained decision log with a short script that imports nothing from Rein. The engine makes no outbound request unless you configure Telegram approvals."
+                  "text": "Yes. Rein is MIT-licensed and needs no account. Install the packages from npm and check their provenance with npm audit signatures, run the persistent policy engine on your own machine, and verify its ed25519-signed, sha256-chained decision log with a short script that imports nothing from Rein. The engine makes no outbound request unless you switch on Telegram approvals, sanctions screening or the sandbox faucet."
                 }
               },
               {
@@ -51,7 +51,7 @@
                 "name": "Does the Rein policy engine phone home?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. The engine makes no outbound request of its own. The only one it can make is to the Telegram Bot API, and only when you set REIN_TELEGRAM_BOT_TOKEN and REIN_TELEGRAM_CHAT_ID for approvals."
+                  "text": "No. With the defaults the engine makes no outbound request. It calls out only for a feature you switch on: Telegram approvals (REIN_TELEGRAM_BOT_TOKEN and REIN_TELEGRAM_CHAT_ID) call the Telegram Bot API; sanctions screening (REIN_SANCTIONS_SCREENING=on) reads the Chainalysis sanctions oracle on Ethereum through public RPC nodes; the sandbox faucet (REIN_SANDBOX_FAUCET_KEY) sends test USDC on Base Sepolia. The geo-block uses IP ranges bundled in the package and calls nothing."
                 }
               },
               {
@@ -194,7 +194,7 @@ npm audit signatures</code></pre>
         <div class="code-card">
           <div class="code-head"><span>govern.mjs</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div>
           <pre class="code"><code>// govern.mjs — five payment attempts against YOUR engine, on simulated rails.
-// Prereq: the engine from step 03 is running on 127.0.0.1:8787.
+// Prereq: the engine from step 2 is running on 127.0.0.1:8787.
 import { newId } from '@reinconsole/core';
 import { createGuard, EngineClient, PaymentBlockedError } from '@reinconsole/sdk';
 import { MockLedger, MockFacilitator, createMockVendor } from '@reinconsole/mock-rails';
@@ -330,9 +330,13 @@ node verify.mjs --tamper</code></pre>
         <h2>What leaves your machine</h2>
         <ul>
           <li><b>The install:</b> npm downloads the packages. That is the only network traffic on this page.</li>
-          <li><b>The engine:</b> nothing. Its only outbound call is to the Telegram Bot API, and only if you set
-            <code class="inline-code">REIN_TELEGRAM_BOT_TOKEN</code> and <code class="inline-code">REIN_TELEGRAM_CHAT_ID</code>
-            for approvals.</li>
+          <li><b>The engine:</b> nothing, with the defaults. Its boot log says so: <code class="inline-code">geo-block off</code>,
+            <code class="inline-code">sanctions screening off</code>. It calls out only for a feature you switch on:
+            Telegram approvals (<code class="inline-code">REIN_TELEGRAM_BOT_TOKEN</code> and
+            <code class="inline-code">REIN_TELEGRAM_CHAT_ID</code>) call the Telegram Bot API; sanctions screening
+            (<code class="inline-code">REIN_SANCTIONS_SCREENING=on</code>) reads the Chainalysis sanctions oracle on Ethereum
+            through public RPC nodes; the sandbox faucet (<code class="inline-code">REIN_SANDBOX_FAUCET_KEY</code>) sends test
+            USDC on Base Sepolia. The geo-block, when on, uses IP ranges bundled in the package and calls nothing.</li>
           <li><b>Your keys:</b> Rein never asks for a wallet key. The guard decides before a payment is signed; your own
             payer signs it.</li>
         </ul>

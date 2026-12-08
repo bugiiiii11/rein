@@ -51,7 +51,7 @@ const NOT_OFFERED_PAGE = `<!doctype html>
 <body>
 <main>
   <h1>The hosted Rein service is not available in your region yet.</h1>
-  <p>Rein is open source (MIT). You can run the same engine and console yourself, on your own machine or server,
+  <p>Rein is open source (MIT). You can run the same engine yourself, on your own machine or server,
     with no account and nothing sent to us.</p>
   <p><a href="${SELF_HOST_URL}">Self-host Rein</a></p>
   <p>This applies to the hosted service at <code>reinconsole.com</code> in the European Economic Area and the
