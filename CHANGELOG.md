@@ -4,6 +4,10 @@ Notable changes to the published `@reinconsole/*` packages: `core`, `sdk`, `gate
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-09
+
+zod 4 throughout, which clears the zod advisory `npm audit` reported against 0.8.0; engine signing-key rotation; an EEA-capable geo-block; tighter sandbox limits. Minor version because zod 4 is breaking for a consumer that composes `@reinconsole/core`'s schemas into its own zod 3 schemas (see Changed).
+
 ### Added
 
 - `@reinconsole/policy-engine`: the geo-block can refuse the EEA. `REIN_GEOBLOCK` takes `default` and `EEA` inside a list; ranges for the thirty EEA states are bundled (not refused by default). A territory outside the sanctioned set is told where to self-host (`GEOBLOCK_NOT_OFFERED_BODY`). New `geoBlockOperatorOrgs` server option and `REIN_GEOBLOCK_OPERATOR_ORGS`: the operator's own keys pass a not-offered territory, never a sanctioned one. `geo-data.ts` stores IPv6 ranges as /64 prefixes (format change; regenerate with `scripts/update-geoblock.mjs`). Edition 2026-11. New `GET /v1/whoami`: the presented key's own id, name, scopes and org.

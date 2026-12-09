@@ -6,7 +6,7 @@
 //
 // It uses an already installed Playwright Chromium (newest ms-playwright/chromium-*),
 // or CHROME_PATH if set. Margins and footer reproduce the PDF published since S100:
-// A4, 15 pages at 0.8.0, footer "Rein whitepaper . reinconsole.com . n/N".
+// A4, 15 pages at 0.9.0, footer "Rein whitepaper . reinconsole.com . n/N".
 import { spawn } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
