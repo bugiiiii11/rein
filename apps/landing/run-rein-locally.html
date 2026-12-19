@@ -171,19 +171,25 @@ npm audit signatures</code></pre>
           agents, policies, its signing key and the decision log in <code class="inline-code">./rein-data</code>.
         </p>
         <div class="code-card">
-          <div class="code-head"><span>terminal 2 — leave this running</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div>
-          <pre class="code"><code>REIN_DATA_DIR=./rein-data npx -p @reinconsole/store rein-engine
-# PowerShell: $env:REIN_DATA_DIR = './rein-data'; npx -p @reinconsole/store rein-engine</code></pre>
+          <div class="code-head"><span>terminal 2, bash or zsh — leave this running</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div>
+          <pre class="code"><code>REIN_DATA_DIR=./rein-data npx -p @reinconsole/store rein-engine</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>terminal 2, PowerShell — instead of the one above</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div>
+          <pre class="code"><code>$env:REIN_DATA_DIR = './rein-data'; npx -p @reinconsole/store rein-engine</code></pre>
         </div>
         <div class="code-card">
           <div class="code-head"><span class="ok-dot"></span><span>what you'll see — from our run</span></div>
           <pre class="code output"><code>[rein] no REIN_ENGINE_API_KEY set — binding 127.0.0.1 only. Set one before exposing this engine.
 [rein] persistent policy-engine listening on http://127.0.0.1:8787 (auth: none)
-[rein] data dir ./rein-data — fresh store; signing key stored</code></pre>
+[rein] data dir ./rein-data — fresh store; signing key stored 9a53b038b84a80b3
+[rein] geo-block off
+[rein] sanctions screening off</code></pre>
         </div>
         <p>
           With no API key set it binds to localhost only, so nothing else on the network can reach it. The ed25519
-          signing key is generated here and stays in that folder.
+          signing key is generated here and stays in that folder; the hex after <code class="inline-code">signing key stored</code>
+          is its fingerprint, and yours will differ.
         </p>
 
         <h2>3. Govern five payments</h2>
@@ -307,8 +313,8 @@ node verify.mjs --tamper</code></pre>
         </div>
         <div class="code-card">
           <div class="code-head"><span class="ok-dot"></span><span>what you'll see — from our run</span></div>
-          <pre class="code output"><code>5 decisions · chain intact · <span class="out-ok">every signature valid</span> · head 3376c09a8532…
-<span class="out-bad">BROKEN</span> at #2 (dec_01M3QBKVRHSWBNMZM36S66W4AP): hash</code></pre>
+          <pre class="code output"><code>5 decisions · chain intact · <span class="out-ok">every signature valid</span> · head 443acc6fedc7…
+<span class="out-bad">BROKEN</span> at #2 (dec_01MA75EQP0G8W4W3BD2105AWAM): hash</code></pre>
         </div>
         <p>
           The second run rewrites the $5.00 refusal as an allow before checking, and the check fails at that entry. An
@@ -322,9 +328,9 @@ node verify.mjs --tamper</code></pre>
         </p>
         <div class="code-card">
           <div class="code-head"><span class="ok-dot"></span><span>what you'll see — from our run</span></div>
-          <pre class="code output"><code>[rein] data dir ./rein-data — resumed 5 decisions, 1 agents, 1 policies, 0 api keys; signing key stored
+          <pre class="code output"><code>[rein] data dir ./rein-data — resumed 5 decisions, 1 agents, 1 policies, 0 api keys; signing key stored 9a53b038b84a80b3
 ...
-10 decisions · chain intact · <span class="out-ok">every signature valid</span> · head 29403df62d6a…</code></pre>
+10 decisions · chain intact · <span class="out-ok">every signature valid</span> · head fa3a0b148e3c…</code></pre>
         </div>
 
         <h2>What leaves your machine</h2>
