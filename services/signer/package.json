@@ -48,7 +48,7 @@
     "@reinconsole/core": "workspace:^",
     "@reinconsole/sdk": "workspace:^",
     "@reinconsole/x402-rails": "workspace:^",
-    "fastify": "^5.12.1",
+    "fastify": "^5.12.10",
     "viem": "^2.58.10",
     "zod": "^4.6.7"
   },
@@ -57,6 +57,6 @@
     "@types/node": "^22.10.0",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
   }
 }
