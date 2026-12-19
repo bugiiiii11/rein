@@ -4,6 +4,14 @@ Notable changes to the published `@reinconsole/*` packages: `core`, `sdk`, `gate
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-19
+
+Dependency floor only; no API or behaviour change from `0.9.0`.
+
+### Changed
+
+- `@reinconsole/gate`, `@reinconsole/erc8004`, `@reinconsole/signer`, `@reinconsole/store`, `@reinconsole/x402-rails`: the `viem` floor is `^2.58.10` (was `^2.57.4`), the first viem release that depends on `ws` 8.23.1. A fresh install of `0.9.0` already resolved a clean `ws`; an upgrade over an existing lockfile could keep viem 2.57.x and with it `ws` 8.21.0, which `npm audit` reports as `GHSA-37g9-w4hg-h9qr`. Upgrading to `0.9.1` moves that lockfile off it.
+
 ## [0.9.0] - 2026-12-09
 
 zod 4 throughout, which clears the zod advisory `npm audit` reported against 0.8.0; engine signing-key rotation; an EEA-capable geo-block; tighter sandbox limits. Minor version because zod 4 is breaking for a consumer that composes `@reinconsole/core`'s schemas into its own zod 3 schemas (see Changed).

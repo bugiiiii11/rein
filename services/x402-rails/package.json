@@ -1,6 +1,6 @@
 {
   "name": "@reinconsole/x402-rails",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Real x402 rails for Rein — EIP-3009 payer, hosted-facilitator client, and on-chain indexer for Base Sepolia.",
   "license": "MIT",
   "homepage": "https://github.com/bugiiiii11/rein#readme",
@@ -48,7 +48,7 @@
   "dependencies": {
     "@reinconsole/core": "workspace:^",
     "@reinconsole/sdk": "workspace:^",
-    "viem": "^2.57.4",
+    "viem": "^2.58.10",
     "zod": "^4.6.7"
   },
   "devDependencies": {

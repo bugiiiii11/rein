@@ -1,6 +1,6 @@
 {
   "name": "@reinconsole/store",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Rein persistence — Postgres-backed (embedded PGlite, or a network Postgres via DATABASE_URL) engine stores. Agents, policies, spend history, the signing key, and the hash-chained decision log survive restarts.",
   "license": "MIT",
   "homepage": "https://github.com/bugiiiii11/rein#readme",
@@ -79,7 +79,7 @@
     "tsup": "^8.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.7.2",
-    "viem": "^2.57.4",
+    "viem": "^2.58.10",
     "vitest": "^5.0.3"
   }
 }
