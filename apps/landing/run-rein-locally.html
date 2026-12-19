@@ -25,7 +25,7 @@
             "headline": "Can I run Rein without trusting your servers?",
             "description": "Yes. Install from npm, check the provenance, run the same engine the hosted service runs on your own disk, and verify its signed decision log with Node's crypto module alone. No account, nothing sent anywhere.",
             "url": "https://www.reinconsole.com/run-rein-locally",
-            "dateModified": "2026-09-29",
+            "dateModified": "2026-12-19",
             "about": {
               "@type": "SoftwareApplication",
               "name": "Rein",
@@ -158,7 +158,7 @@ npm audit signatures</code></pre>
 44 packages have verified <span class="out-ok">attestations</span></code></pre>
         </div>
         <p>
-          The attestations are npm provenance: each <code class="inline-code">@reinconsole</code> package was built and
+          Your counts will differ by a few as dependencies publish new versions; what matters is that both lines say verified and nothing says missing or invalid. The attestations are npm provenance: each <code class="inline-code">@reinconsole</code> package was built and
           published by the <a class="inline-link" href="https://github.com/bugiiiii11/rein/blob/main/.github/workflows/release.yml" target="_blank" rel="noopener">release workflow</a>
           in the public repo, from a tagged commit, with no npm token in the loop. Each package's npm page links the
           exact commit.
