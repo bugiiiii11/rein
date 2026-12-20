@@ -25,7 +25,7 @@
             "headline": "Can I run Rein without trusting your servers?",
             "description": "Yes. Install from npm, check the provenance, run the same engine the hosted service runs on your own disk, and verify its signed decision log with Node's crypto module alone. No account, nothing sent anywhere.",
             "url": "https://www.reinconsole.com/run-rein-locally",
-            "dateModified": "2026-12-19",
+            "dateModified": "2026-12-20",
             "about": {
               "@type": "SoftwareApplication",
               "name": "Rein",
@@ -333,9 +333,74 @@ node verify.mjs --tamper</code></pre>
 10 decisions · chain intact · <span class="out-ok">every signature valid</span> · head fa3a0b148e3c…</code></pre>
         </div>
 
+        <h2>6. Optional: the one-command sandbox, against your engine</h2>
+        <p>
+          <code class="inline-code">npx @reinconsole/init</code> normally creates its sandbox on our hosted engine. It
+          can create it on yours instead. Stop the engine and start it with the sandbox switched on (a separate data
+          folder keeps it apart from the run above):
+        </p>
+        <div class="code-card">
+          <div class="code-head"><span>terminal 2, bash or zsh — leave this running</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div>
+          <pre class="code"><code>HOST=127.0.0.1 REIN_DATA_DIR=./rein-sandbox REIN_SANDBOX=1 REIN_ENGINE_API_KEY=pick-a-long-secret REIN_SANCTIONS_SCREENING=off REIN_GEOBLOCK=off npx -p @reinconsole/store rein-engine</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span>terminal 2, PowerShell — instead of the one above</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div>
+          <pre class="code"><code>$env:HOST = '127.0.0.1'; $env:REIN_DATA_DIR = './rein-sandbox'; $env:REIN_SANDBOX = '1'; $env:REIN_ENGINE_API_KEY = 'pick-a-long-secret'; $env:REIN_SANCTIONS_SCREENING = 'off'; $env:REIN_GEOBLOCK = 'off'; npx -p @reinconsole/store rein-engine</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span class="ok-dot"></span><span>what you'll see — from our run</span></div>
+          <pre class="code output"><code>[rein] persistent policy-engine listening on http://127.0.0.1:8787 (auth: api-key)
+[rein] data dir ./rein-sandbox — fresh store; signing key stored 615e7f1de133afa6
+[rein] sandbox on -- no drip (advisory only)
+[rein] geo-block off
+[rein] sanctions screening off</code></pre>
+        </div>
+        <p>What each setting is for:</p>
+        <ul>
+          <li><code class="inline-code">REIN_SANDBOX=1</code> lets a caller with no key create a sandbox org. The engine
+            refuses to start it without <code class="inline-code">REIN_ENGINE_API_KEY</code>, which becomes your operator
+            key.</li>
+          <li><code class="inline-code">HOST=127.0.0.1</code> matters: an engine with an API key listens on every network
+            interface by default, and the sandbox endpoint needs no key. Without this line anyone on your network could
+            create sandboxes on your engine.</li>
+          <li><code class="inline-code">REIN_SANCTIONS_SCREENING=off</code> and
+            <code class="inline-code">REIN_GEOBLOCK=off</code>: the sandbox switches both on by default, because that
+            is the posture of an engine that serves strangers. Screening is the one that calls out (the Chainalysis
+            oracle on Ethereum, through public RPC nodes, when a sandbox is claimed or moved to mainnet). Off keeps this
+            engine silent.</li>
+        </ul>
+        <p>Then, in a new empty folder:</p>
+        <div class="code-card">
+          <div class="code-head"><span>terminal</span><button class="copy-btn" type="button" data-copy-code aria-label="Copy code">copy</button></div>
+          <pre class="code"><code>npx @reinconsole/init --engine http://127.0.0.1:8787</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head"><span class="ok-dot"></span><span>what you'll see — from our run</span></div>
+          <pre class="code output"><code>Creating a sandbox on http://127.0.0.1:8787 ...
+  agent   agt_01MAA100NWM0MGGMGRNPFYR90H
+  wallet  0xe12077b016f4F87487645Dd13753927954e139d6 (key stays in rein-agent.json, on this machine)
+  expires 2026-12-27T15:26:46.972Z unless you claim it
+  The wallet has no test USDC yet, so this run decides but does not pay.
+
+1. A $0.001 call your policy allows -- https://vendor.reinconsole.com/testnet/v1/ping
+   <span class="out-ok">ALLOWED</span> (decision dec_01MAA101VV9KWT9C32D6HPTQ1S); not paid -- HTTP 402
+
+2. A $0.005 call over your $0.004 per-call cap -- https://vendor.reinconsole.com/testnet/v1/scores/vendor/api.example.com
+   <span class="out-bad">DENIED</span> before any money moved: denied by: per-call-cap</code></pre>
+        </div>
+        <p>
+          Both decisions were made by your engine and are in its log. This step does reach one of our servers: the two
+          test requests go to <code class="inline-code">vendor.reinconsole.com</code>, our reference vendor on Base
+          Sepolia, which answers with a price. Nothing is paid, because a self-hosted sandbox has no faucet unless you
+          give it one, and the hosted Terms notice is not shown because the hosted engine is not involved.
+        </p>
+
         <h2>What leaves your machine</h2>
         <ul>
-          <li><b>The install:</b> npm downloads the packages. That is the only network traffic on this page.</li>
+          <li><b>The install:</b> npm downloads the packages. That is the only network traffic in steps 1 to 5.</li>
+          <li><b>Step 6, if you run it:</b> <code class="inline-code">npx</code> downloads
+            <code class="inline-code">@reinconsole/init</code>, and init sends two unpaid test requests to
+            <code class="inline-code">vendor.reinconsole.com</code>.</li>
           <li><b>The engine:</b> nothing, with the defaults. Its boot log says so: <code class="inline-code">geo-block off</code>,
             <code class="inline-code">sanctions screening off</code>. It calls out only for a feature you switch on:
             Telegram approvals (<code class="inline-code">REIN_TELEGRAM_BOT_TOKEN</code> and
