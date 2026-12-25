@@ -1,0 +1,49 @@
+name: MCP Registry
+
+# Publishes services/mcp/server.json to the official MCP Registry as
+# io.github.reinconsole/rein. Run it by hand AFTER a release: the registry
+# checks `mcpName` in the npm package at the version server.json names.
+#
+# Why a workflow: the `mcp-publisher login github` browser flow cannot read
+# organization roles, so it may only publish under a personal name. OIDC proves
+# the repository owner instead, and no token exists to store or leak.
+#
+# Waits for the same required reviewer as a release.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: mcp-registry
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      # Pinned by version and digest: this binary receives the OIDC credential.
+      - name: Install mcp-publisher
+        env:
+          VERSION: 1.8.1
+          SHA256: a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/mcp.tgz" "https://github.com/modelcontextprotocol/registry/releases/download/v${VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${SHA256}  $RUNNER_TEMP/mcp.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/mcp.tgz" -C "$RUNNER_TEMP" mcp-publisher
+
+      - name: Publish
+        working-directory: services/mcp
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" validate
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish

@@ -85,10 +85,19 @@
     var value = document.getElementById('ledgerValue');
     var sub = document.getElementById('ledgerSub');
     var win = document.getElementById('ledgerWindow');
+    var card = document.getElementById('ledgerCard');
     if (!value || !sub || !window.fetch) return;
+    // Also what an EEA/UK visitor gets: the console answers them 451, without a
+    // CORS header, so the page cannot tell a block from an outage. Say both, and
+    // link somewhere that opens for them.
     function unavailable() {
-      value.textContent = '?';
-      sub.textContent = 'live figure unavailable right now, read it at the source →';
+      value.textContent = '—';
+      sub.textContent =
+        'no live figure here: the hosted console is not offered in the EEA or UK yet, or is unreachable. Run it yourself →';
+      if (card) {
+        card.href = 'run-rein-locally';
+        card.removeAttribute('target');
+      }
     }
     fetch('https://app.reinconsole.com/api/status', { cache: 'no-store' })
       .then(function (res) {
