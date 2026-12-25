@@ -1,6 +1,6 @@
 # Rein
 
-> The control plane for AI agent payments. Rein governs an agent's authority to spend — it never holds the funds. Set the rules, watch every payment, score every counterparty. Non-custodial, MIT, 0.9.1 on npm, live on Base mainnet (approved orgs' agents pay real USDC under policy; free testnet sandbox via `npx @reinconsole/init`).
+> The control plane for AI agent payments. Rein governs an agent's authority to spend — it never holds the funds. Set the rules, watch every payment, score every counterparty. Non-custodial, MIT, 0.9.2 on npm, live on Base mainnet (approved orgs' agents pay real USDC under policy; free testnet sandbox via `npx @reinconsole/init`).
 
 Rein sits between an agent and the x402 payment rails. Every payment an agent attempts is checked
 against a declarative policy before the payment is constructed: allowed payments are receipted,
@@ -68,10 +68,10 @@ All on npm under [@reinconsole](https://www.npmjs.com/org/reinconsole), Node >=2
 - **Rate limits are capacity controls, not a security boundary.** What an agent may spend is decided by its policy, never by a rate limit.
 - **The hosted engine's signing key is a deployment secret**, held in the host's secret store. KMS/HSM signing is not wired yet.
 - **One hosted engine, no failover.** If it cannot be reached, the guard does not pay.
-- Full detail: [SECURITY.md](https://github.com/bugiiiii11/rein/blob/main/SECURITY.md#what-counts-as-a-vulnerability-here).
+- Full detail: [SECURITY.md](https://github.com/reinconsole/rein/blob/main/SECURITY.md#what-counts-as-a-vulnerability-here).
 
 ## Optional
 
 - [Live ledger](https://app.reinconsole.com/api/status): The hosted console's link to the engine, including a 30-day reconciliation summary for Rein's own agents (`ledger.overspent` is the count of settlements above what was allowed).
 
-- [GitHub](https://github.com/bugiiiii11/rein): Source, issues, and the full README.
+- [GitHub](https://github.com/reinconsole/rein): Source, issues, and the full README.

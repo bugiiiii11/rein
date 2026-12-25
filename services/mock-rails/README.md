@@ -1,8 +1,8 @@
 # @reinconsole/mock-rails
 
-The simulated payment world for **[Rein](https://github.com/bugiiiii11/rein)** — a fully offline twin of the real [x402](https://www.x402.org) rails. Try the whole guard loop — budgets, caps, kill switch, shadow-spend detection — with no accounts, no chain, no funds.
+The simulated payment world for **[Rein](https://github.com/reinconsole/rein)** — a fully offline twin of the real [x402](https://www.x402.org) rails. Try the whole guard loop — budgets, caps, kill switch, shadow-spend detection — with no accounts, no chain, no funds.
 
-> **Status: v0.3 — early open-source infrastructure.** APIs may change before 1.0. See it running (the live console world runs on these rails): [Rein console](https://app.reinconsole.com).
+> **Status: v0.9 — early open-source infrastructure.** APIs may change before 1.0. See it running (the live console world runs on these rails): [Rein console](https://app.reinconsole.com).
 
 ## Install
 
@@ -29,6 +29,6 @@ import {
 - **The indexer closes the loop** — managed-wallet spend reconciles against engine decisions; everything else becomes a `shadow.spend` event on the bus.
 - **`createMockVendor()`** gives you a paywalled endpoint in-process — the standard test/demo counterpart for [`@reinconsole/sdk`](https://www.npmjs.com/package/@reinconsole/sdk)'s guard and [`@reinconsole/gate`](https://www.npmjs.com/package/@reinconsole/gate)'s gated fetch.
 
-The [monorepo](https://github.com/bugiiiii11/rein)'s offline demos (5 scenarios in under 500 ms) are wired entirely on this package.
+The [monorepo](https://github.com/reinconsole/rein)'s offline demos (5 scenarios in under 500 ms) are wired entirely on this package.
 
-MIT © Rein contributors · [Repository](https://github.com/bugiiiii11/rein) · [Issues](https://github.com/bugiiiii11/rein/issues)
+MIT © Rein contributors · [Repository](https://github.com/reinconsole/rein) · [Issues](https://github.com/reinconsole/rein/issues)

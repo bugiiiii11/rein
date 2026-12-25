@@ -1,8 +1,8 @@
 # @reinconsole/sdk
 
-The demand-side guard of **[Rein](https://github.com/bugiiiii11/rein)** — the control plane for AI agent payments. Wrap your agent's `fetch` once and every [x402](https://www.x402.org) payment is policy-checked, receipted, and observable **before a cent moves**. Non-custodial: Rein governs the authority to spend, never the funds.
+The demand-side guard of **[Rein](https://github.com/reinconsole/rein)** — the control plane for AI agent payments. Wrap your agent's `fetch` once and every [x402](https://www.x402.org) payment is policy-checked, receipted, and observable **before a cent moves**. Non-custodial: Rein governs the authority to spend, never the funds.
 
-> **Status: v0.3 — early open-source infrastructure, live on testnet.** APIs may change before 1.0. See it running: [Rein console](https://app.reinconsole.com).
+> **Status: v0.9 — early open-source infrastructure, live on Base mainnet.** APIs may change before 1.0. See it running: [Rein console](https://app.reinconsole.com).
 
 ## Install
 
@@ -45,6 +45,6 @@ const res = await fetch('https://api.vendor.example/answer');
 - **A guarded call is a heartbeat.** If the engine is watching this agent for silence (`client.watchLiveness`), every intent counts as a sighting — a denied one too, because a blocked agent is alive. Only an agent that goes quiet on purpose needs `client.heartbeat(agentId)`; without one, a dead-man alarm would really be a no-spend alarm.
 - **x402 v1 wire + CAIP-2 ids.** Speaks the hosted-facilitator dialect that [x402.org](https://www.x402.org) still fully supports; network ids accept CAIP-2 forms.
 
-SDK-mode is advisory + observability: an agent that holds its own key can bypass it — and the indexer flags that as **shadow spend**. The session-key signer tier (keys the agent never holds) is the GA enforcement architecture and lives in the [monorepo](https://github.com/bugiiiii11/rein).
+SDK-mode is advisory + observability: an agent that holds its own key can bypass it — and the indexer flags that as **shadow spend**. The session-key signer tier (keys the agent never holds) is the GA enforcement architecture and lives in the [monorepo](https://github.com/reinconsole/rein).
 
-MIT © Rein contributors · [Repository](https://github.com/bugiiiii11/rein) · [Issues](https://github.com/bugiiiii11/rein/issues)
+MIT © Rein contributors · [Repository](https://github.com/reinconsole/rein) · [Issues](https://github.com/reinconsole/rein/issues)

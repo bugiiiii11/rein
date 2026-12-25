@@ -1,16 +1,16 @@
 {
   "name": "@reinconsole/mcp",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Rein Guard MCP server — give any MCP-capable agent harness a spend-governed fetch: every x402 paywall is policy-checked, receipted and observable before a cent moves.",
-  "mcpName": "io.github.bugiiiii11/rein",
+  "mcpName": "io.github.reinconsole/rein",
   "license": "MIT",
-  "homepage": "https://github.com/bugiiiii11/rein#readme",
+  "homepage": "https://github.com/reinconsole/rein#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bugiiiii11/rein.git",
+    "url": "git+https://github.com/reinconsole/rein.git",
     "directory": "services/mcp"
   },
-  "bugs": "https://github.com/bugiiiii11/rein/issues",
+  "bugs": "https://github.com/reinconsole/rein/issues",
   "keywords": [
     "rein",
     "mcp",

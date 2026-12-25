@@ -4,7 +4,7 @@
 
 Rein is developer tooling and middleware for the agentic payments economy (the [x402](https://www.x402.org) / ERC-8004 stack). It is **non-custodial**: Rein governs an agent's _authority to spend_, never the funds themselves. The whole design in one document: the [whitepaper](https://www.reinconsole.com/whitepaper) ([PDF](https://www.reinconsole.com/rein-whitepaper.pdf)).
 
-> Status: **v0.3 — all three phases have shipped their first cut, and a [hosted engine](#the-hosted-engine-invited-beta) runs an invited beta.** Advisory SDK-mode + full observability, end to end — fully offline on mock rails, and **live on real x402 rails on Base Sepolia** (EIP-3009 USDC settled by the hosted x402.org facilitator — on both sides: the guarded agent _and_ a `@reinconsole/gate`-monetized vendor). The **session-key signer tier** — the GA enforcement architecture, where the wallet key leaves the agent entirely — ships as `@reinconsole/signer`. The supply side ships as **`@reinconsole/gate`**, vendor monetization middleware (Phase 2). The stack is **durable**: `@reinconsole/store` persists the engine (agents, policies, spend, the signed decision chain), the reputation evidence, gate receipts + replay slots, and signer sessions across restarts. And **`@reinconsole/graph`** (Phase 3) turns the receipts both sides produce into explainable reputation scores that feed back into enforcement: `vendorReputationLt` policies on the agent side, payer screening at the vendor's door. Identity is on-chain: **`@reinconsole/erc8004`** keys reputation by ratified ERC-8004 registrations — **verified live against the real Base Sepolia Identity Registry**.
+> Status: **v0.9 — early open-source infrastructure, live on Base mainnet. All three phases have shipped their first cut, and a [hosted engine](#the-hosted-engine) gives you a free testnet sandbox without an account (not offered in the EEA or the UK yet).** APIs may change before 1.0. Advisory SDK-mode + full observability, end to end — fully offline on mock rails, and **live on real x402 rails on Base and Base Sepolia** (on testnet, EIP-3009 USDC settled by the hosted x402.org facilitator on both sides: the guarded agent _and_ a `@reinconsole/gate`-monetized vendor). The **session-key signer tier** — the GA enforcement architecture, where the wallet key leaves the agent entirely — ships as `@reinconsole/signer`. The supply side ships as **`@reinconsole/gate`**, vendor monetization middleware (Phase 2). The stack is **durable**: `@reinconsole/store` persists the engine (agents, policies, spend, the signed decision chain), the reputation evidence, gate receipts + replay slots, and signer sessions across restarts. And **`@reinconsole/graph`** (Phase 3) turns the receipts both sides produce into explainable reputation scores that feed back into enforcement: `vendorReputationLt` policies on the agent side, payer screening at the vendor's door. Identity is on-chain: **`@reinconsole/erc8004`** keys reputation by ratified ERC-8004 registrations — **verified live against the real Base Sepolia Identity Registry**.
 
 ## Product phases
 
@@ -14,7 +14,7 @@ Rein is developer tooling and middleware for the agentic payments economy (the [
 | 2     | **Gate**  | x402 monetization middleware for API vendors (supply side)          |
 | 3     | **Graph** | Reputation scoring over agents and vendors (the data moat)          |
 
-## What's in v0.3
+## What's in the box
 
 A complete demand-side Guard loop, runnable two ways: fully offline on mock rails (no accounts, no Docker, no chain), or live on Base Sepolia over the real x402 stack:
 
@@ -35,7 +35,7 @@ A complete demand-side Guard loop, runnable two ways: fully offline on mock rail
 
 ## Install
 
-The twelve library packages are published on npm under the [`@reinconsole`](https://www.npmjs.com/org/reinconsole) scope (MIT, Node ≥22), with provenance, by the release workflow. `latest` is `0.5.0` — `npx @reinconsole/init` (a sandbox, a payment and a refusal in one command), expiring API keys, and the engine on Postgres. No breaking changes from `0.3.0`; `0.3.0` broke from `0.2.0`, so read [CHANGELOG.md](CHANGELOG.md) before upgrading from that:
+The twelve library packages are published on npm under the [`@reinconsole`](https://www.npmjs.com/org/reinconsole) scope (MIT, Node ≥22), with provenance, by the release workflow. `latest` is `0.9.2`. `0.9.0` moved every package to zod 4, so read [CHANGELOG.md](CHANGELOG.md) before upgrading from `0.8` or earlier:
 
 ```bash
 npx @reinconsole/init          # a sandbox on the hosted engine, one paid call, one refused — no account
@@ -168,9 +168,9 @@ const gate = createGate({ /* routes, rails, ... */ store: store.gate });
 const signer = new SessionSigner({ enginePublicKeyPem: engine.publicKeyPem, store: store.sessions });
 ```
 
-## The hosted engine (invited beta)
+## The hosted engine
 
-Rein runs a hosted policy engine at **`https://engine.reinconsole.com`** with the public console at [app.reinconsole.com](https://app.reinconsole.com) reading from it, and a reference vendor at **`vendor.reinconsole.com`** that sells two testnet routes through `@reinconsole/gate` (`/testnet/v1/ping` at $0.001, `/testnet/v1/scores/vendor/:host` at $0.005). Its Base mainnet lane — `/v1/ping` at $0.01, `/v1/scores/vendor/:host` at $0.02 — is opt-in and answers 404 until it is armed. Access is by invitation while the beta is small: an invitee gets an org, an agent, a starter policy and an org-scoped API key narrowed to that agent, which is the whole blast radius of the secret.
+Rein runs a hosted policy engine at **`https://engine.reinconsole.com`** with the public console at [app.reinconsole.com](https://app.reinconsole.com) reading from it, and a reference vendor at **`vendor.reinconsole.com`** that sells two testnet routes through `@reinconsole/gate` (`/testnet/v1/ping` at $0.001, `/testnet/v1/scores/vendor/:host` at $0.005). Its Base mainnet lane — `/v1/ping` at $0.01, `/v1/scores/vendor/:host` at $0.02 — is opt-in and answers 404 until it is armed. `npx @reinconsole/init` creates a testnet sandbox on it without an account: an org, an agent, a starter policy and a 7-day API key narrowed to that org and agent, which is the whole blast radius of the secret. `--claim` keeps it. Base mainnet is on request: claim the sandbox, then write to reinconsole@proton.me with the org id. The hosted service is not offered in the EEA or the UK yet; there, [run the same engine yourself](https://www.reinconsole.com/run-rein-locally).
 
 ```json
 {
@@ -538,7 +538,7 @@ examples/
 ## Security
 
 Found something that could move money, mint authority, or bypass a policy decision? Report
-it privately through [GitHub's advisory flow](https://github.com/bugiiiii11/rein/security/advisories)
+it privately through [GitHub's advisory flow](https://github.com/reinconsole/rein/security/advisories)
 rather than a public issue. [`SECURITY.md`](SECURITY.md) has the scope, the response times,
 and the list of behavior that looks alarming but is deliberate — SDK mode is advisory and
 bypassable by design, and knowing that saves everyone a round trip.

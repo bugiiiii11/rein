@@ -7,7 +7,7 @@ blocked. We take reports seriously and we would rather hear about it early.
 ## Reporting a vulnerability
 
 **Use GitHub's private vulnerability reporting** — the "Report a vulnerability" button under
-[Security](https://github.com/bugiiiii11/rein/security/advisories). It opens a private
+[Security](https://github.com/reinconsole/rein/security/advisories). It opens a private
 advisory only the maintainers can see.
 
 Please do **not** open a public issue for anything that could let someone move money,

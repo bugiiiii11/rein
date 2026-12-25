@@ -12,9 +12,9 @@
     <meta property="og:description" content="How Rein governs an AI agent's authority to spend over x402 without holding the funds: policy, signed decisions, Guard, Gate, Graph, security and compliance." />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://www.reinconsole.com/whitepaper" />
-    <meta property="og:image" content="https://reinconsole.com/og-card.png?v=2" />
+    <meta property="og:image" content="https://reinconsole.com/og-card.png?v=3" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://reinconsole.com/og-card.png?v=2" />
+    <meta name="twitter:image" content="https://reinconsole.com/og-card.png?v=3" />
     <link rel="canonical" href="https://www.reinconsole.com/whitepaper" />
     <script type="application/ld+json">
       {
@@ -86,7 +86,7 @@
         <a href="/#trust">Trust</a>
         <a href="get-started">Get started</a>
         <a href="https://www.npmjs.com/org/reinconsole" target="_blank" rel="noopener">npm</a>
-        <a href="https://github.com/bugiiiii11/rein" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/reinconsole/rein" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <a class="btn btn-primary nav-cta" href="get-started">Get started</a>
     </header>
@@ -101,7 +101,7 @@
             <div class="hero-haze" aria-hidden="true"></div>
             <div class="panel answer-panel reveal d2">
               <div class="panel-scan" aria-hidden="true"></div>
-              <div class="panel-head"><span class="panel-tick"></span><span class="panel-title">Abstract · December 2026 · version 0.9.1</span></div>
+              <div class="panel-head"><span class="panel-tick"></span><span class="panel-title">Abstract · December 2026 · version 0.9.2</span></div>
               <p class="answer-body">
             Rein governs an agent's authority to spend over the x402 protocol and <b>never holds the funds</b>. Every
             payment an agent attempts is turned into an intent and checked against a declarative policy before anything
@@ -406,7 +406,7 @@
         <p>
           A flaw in Rein is not a crash. It is a payment that should not have happened, or one that should have and was
           silently blocked. The threat model and the review record are public in the repository's
-          <a class="inline-link" href="https://github.com/bugiiiii11/rein/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>;
+          <a class="inline-link" href="https://github.com/reinconsole/rein/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>;
           this section summarises the parts that shape the design.
         </p>
         <h3>Two tiers of enforcement</h3>
@@ -472,8 +472,8 @@
           free, in beta, and provided as is. Four decisions define its legal posture.
         </p>
         <p>
-          <b>No fee, no custody.</b> Rein takes no cut of any payment and holds no funds. If a fee is ever introduced it
-          will be a separate, visible x402 charge for the decision itself, never a share of the payment it governs.
+          <b>No fee, no custody.</b> Rein takes no cut of any payment and holds no funds. If a paid plan is introduced
+          later, it will be a price for the service itself, such as a subscription, never a share of the payment it governs.
         </p>
         <p>
           <b>The reference vendor does not charge on mainnet.</b> Selling paid routes for real USDC would put the operating
@@ -510,7 +510,7 @@
 
         <h2 id="status">Status and roadmap</h2>
         <p>
-          As of December 2026, version 0.9.1 is on npm with 1229 offline tests and 17 live tests against real networks, of which a nightly run settles real testnet USDC. The repository is public under MIT. Releases are published through npm Trusted Publishing with
+          As of December 2026, version 0.9.2 is on npm with 1229 offline tests and 17 live tests against real networks, of which a nightly run settles real testnet USDC. The repository is public under MIT. Releases are published through npm Trusted Publishing with
           provenance attestations; no npm token exists anywhere in the pipeline, and every package rejects token-based
           publishing.
         </p>
@@ -537,13 +537,13 @@
         <table>
           <thead><tr><th>Resource</th><th>Where</th></tr></thead>
           <tbody>
-            <tr><td>Source and issues</td><td><a class="inline-link" href="https://github.com/bugiiiii11/rein" target="_blank" rel="noopener">github.com/bugiiiii11/rein</a></td></tr>
+            <tr><td>Source and issues</td><td><a class="inline-link" href="https://github.com/reinconsole/rein" target="_blank" rel="noopener">github.com/reinconsole/rein</a></td></tr>
             <tr><td>Packages</td><td><a class="inline-link" href="https://www.npmjs.com/org/reinconsole" target="_blank" rel="noopener">npmjs.com/org/reinconsole</a></td></tr>
             <tr><td>Get started</td><td><a class="inline-link" href="get-started">The runbook</a>, <a class="inline-link" href="agent-quickstart.md">agent quickstart</a>, <a class="inline-link" href="llms.txt">llms.txt</a></td></tr>
             <tr><td>Hosted engine, console, vendor</td><td><a class="inline-link" href="https://engine.reinconsole.com/health" target="_blank" rel="noopener">engine.reinconsole.com</a>, <a class="inline-link" href="https://app.reinconsole.com" target="_blank" rel="noopener">app.reinconsole.com</a>, <a class="inline-link" href="https://vendor.reinconsole.com" target="_blank" rel="noopener">vendor.reinconsole.com</a></td></tr>
-            <tr><td>MCP Registry</td><td><code>io.github.bugiiiii11/rein</code>, also on <a class="inline-link" href="https://glama.ai/mcp/servers/bugiiiii11/rein" target="_blank" rel="noopener">Glama</a> and <a class="inline-link" href="https://smithery.ai/servers/bugiiiii/rein" target="_blank" rel="noopener">Smithery</a></td></tr>
+            <tr><td>MCP Registry</td><td><code>io.github.reinconsole/rein</code>, also on <a class="inline-link" href="https://glama.ai/mcp/servers/bugiiiii11/rein" target="_blank" rel="noopener">Glama</a> and <a class="inline-link" href="https://smithery.ai/servers/bugiiiii/rein" target="_blank" rel="noopener">Smithery</a></td></tr>
             <tr><td>Protocols</td><td><a class="inline-link" href="https://www.x402.org" target="_blank" rel="noopener">x402</a>, <a class="inline-link" href="https://eips.ethereum.org/EIPS/eip-8004" target="_blank" rel="noopener">ERC-8004</a>, <a class="inline-link" href="https://eips.ethereum.org/EIPS/eip-3009" target="_blank" rel="noopener">EIP-3009</a></td></tr>
-            <tr><td>Security policy</td><td><a class="inline-link" href="https://github.com/bugiiiii11/rein/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a></td></tr>
+            <tr><td>Security policy</td><td><a class="inline-link" href="https://github.com/reinconsole/rein/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a></td></tr>
             <tr><td>Legal</td><td><a class="inline-link" href="terms">Terms</a>, <a class="inline-link" href="privacy">Privacy</a></td></tr>
           </tbody>
         </table>
@@ -586,7 +586,7 @@
         <a href="/">Overview</a>
         <a href="get-started">Get started</a>
         <a href="agent-quickstart.md">For agents</a>
-        <a href="https://github.com/bugiiiii11/rein" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/reinconsole/rein" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.npmjs.com/org/reinconsole" target="_blank" rel="noopener">npm</a>
         <a href="https://app.reinconsole.com" target="_blank" rel="noopener">Console</a>
         <a href="cap-ai-agent-spending">Cap agent spend</a>

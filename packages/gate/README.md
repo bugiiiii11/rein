@@ -1,8 +1,8 @@
 # @reinconsole/gate
 
-The supply side of **[Rein](https://github.com/bugiiiii11/rein)** — vendor-side [x402](https://www.x402.org) monetization middleware. Price your routes once and every payment into your API is quoted, cross-checked, screened, rate-limited, settled, and receipted before your handler runs.
+The supply side of **[Rein](https://github.com/reinconsole/rein)** — vendor-side [x402](https://www.x402.org) monetization middleware. Price your routes once and every payment into your API is quoted, cross-checked, screened, rate-limited, settled, and receipted before your handler runs.
 
-> **Status: v0.3 — early open-source infrastructure, live on testnet.** Verified live on Base Sepolia against the hosted x402.org facilitator. APIs may change before 1.0. See it running: [Rein console](https://app.reinconsole.com).
+> **Status: v0.9 — early open-source infrastructure, live on testnet.** Verified live on Base Sepolia against the hosted x402.org facilitator. APIs may change before 1.0. See it running: [Rein console](https://app.reinconsole.com).
 
 ## Install
 
@@ -44,4 +44,4 @@ In-process instead? `createGatedFetch(...)` turns the same gate into a `fetch`-s
 - **x402 v2 dual-stack.** Accepts both payment dialects always; `advertiseV2` adds the v2 `PAYMENT-REQUIRED` header quote beside the v1 body; CAIP-2 and v1 network ids normalize in consistency checks.
 - **Pluggable rails.** The same gate runs against the mock facilitator ([`@reinconsole/mock-rails`](https://www.npmjs.com/package/@reinconsole/mock-rails)) or the real hosted facilitator ([`@reinconsole/x402-rails`](https://www.npmjs.com/package/@reinconsole/x402-rails)) — a two-method structural seam.
 
-MIT © Rein contributors · [Repository](https://github.com/bugiiiii11/rein) · [Issues](https://github.com/bugiiiii11/rein/issues)
+MIT © Rein contributors · [Repository](https://github.com/reinconsole/rein) · [Issues](https://github.com/reinconsole/rein/issues)

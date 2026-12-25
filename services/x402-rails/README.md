@@ -1,8 +1,8 @@
 # @reinconsole/x402-rails
 
-The real payment rails for **[Rein](https://github.com/bugiiiii11/rein)** — [x402](https://www.x402.org) on Base and Base Sepolia. An EIP-3009 payer that signs real USDC payments (gasless for the agent — the facilitator submits the tx), an HTTP client for any x402 facilitator (the hosted x402.org one by default), a strict x402-v1 in-process vendor, and an on-chain indexer that reconciles USDC transfers back to the exact intents the policy engine allowed.
+The real payment rails for **[Rein](https://github.com/reinconsole/rein)** — [x402](https://www.x402.org) on Base and Base Sepolia. An EIP-3009 payer that signs real USDC payments (gasless for the agent — the facilitator submits the tx), an HTTP client for any x402 facilitator (the hosted x402.org one by default), a strict x402-v1 in-process vendor, and an on-chain indexer that reconciles USDC transfers back to the exact intents the policy engine allowed.
 
-> **Status: v0.3 — early open-source infrastructure, live on testnet.** Real USDC settled on Base Sepolia through the hosted facilitator — no API key needed. APIs may change before 1.0.
+> **Status: v0.9 — early open-source infrastructure, live on Base mainnet.** Real USDC settled on Base Sepolia through the hosted facilitator — no API key needed. APIs may change before 1.0.
 
 ## Install
 
@@ -49,6 +49,6 @@ const payer = createX402Payer({ account: toAccount(wallet) });
 
 Behind a TLS-intercepting proxy or antivirus, point Node at your local root CA (`NODE_EXTRA_CA_CERTS`) before any live run.
 
-The [monorepo](https://github.com/bugiiiii11/rein)'s Sepolia demos run this end to end — a guarded $0.01 payment settled on-chain, then a guard-bypassing payment caught by the indexer.
+The [monorepo](https://github.com/reinconsole/rein)'s Sepolia demos run this end to end — a guarded $0.01 payment settled on-chain, then a guard-bypassing payment caught by the indexer.
 
-MIT © Rein contributors · [Repository](https://github.com/bugiiiii11/rein) · [Issues](https://github.com/bugiiiii11/rein/issues)
+MIT © Rein contributors · [Repository](https://github.com/reinconsole/rein) · [Issues](https://github.com/reinconsole/rein/issues)

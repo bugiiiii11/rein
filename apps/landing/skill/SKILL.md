@@ -31,7 +31,8 @@ npx -p @reinconsole/policy-engine rein-policy-engine   # http://127.0.0.1:8787
 Unkeyed it binds loopback only; a public bind without an API key is a startup error by design. For
 anything non-local, issue a scoped key and pass `apiKey` / `REIN_ENGINE_API_KEY`.
 
-Or use the hosted engine at `https://engine.reinconsole.com` (invited beta). An invitee's key is
+Or use the hosted engine at `https://engine.reinconsole.com` (`npx @reinconsole/init` creates
+a free testnet sandbox; not offered in the EEA or the UK). A sandbox key is
 scoped to one org and narrowed to one agent: it can submit that agent's payments and nothing else.
 `vendor.reinconsole.com/testnet/v1/ping` is a real $0.001 paywall to try it against.
 

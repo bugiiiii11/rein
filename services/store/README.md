@@ -1,8 +1,8 @@
 # @reinconsole/store
 
-The persistence layer of **[Rein](https://github.com/bugiiiii11/rein)** — the control plane for AI agent payments. Postgres-backed stores (embedded [PGlite](https://pglite.dev) — no Docker, no daemon, upgradeable to hosted Postgres) behind every service's store ports, so the whole stack survives a restart: agents, policies, spend, the signing key, the hash-chained decision log, reputation evidence, gate receipts and signer sessions.
+The persistence layer of **[Rein](https://github.com/reinconsole/rein)** — the control plane for AI agent payments. Postgres-backed stores (embedded [PGlite](https://pglite.dev) — no Docker, no daemon, upgradeable to hosted Postgres) behind every service's store ports, so the whole stack survives a restart: agents, policies, spend, the signing key, the hash-chained decision log, reputation evidence, gate receipts and signer sessions.
 
-> **Status: v0.3 — early open-source infrastructure, live on testnet.** APIs may change before 1.0. See it running: [Rein console](https://app.reinconsole.com).
+> **Status: v0.9 — early open-source infrastructure, live on Base mainnet.** APIs may change before 1.0. See it running: [Rein console](https://app.reinconsole.com).
 
 ## Install
 
@@ -89,4 +89,4 @@ One engine per data directory. PGlite admits a single writer, so this is not a t
 - No overlapping deploys. The old process must exit before the new one opens the directory.
 - To scale, SHARD tenants across engines (one data dir each) rather than adding replicas to one.
 
-MIT © Rein contributors · [Repository](https://github.com/bugiiiii11/rein) · [Issues](https://github.com/bugiiiii11/rein/issues)
+MIT © Rein contributors · [Repository](https://github.com/reinconsole/rein) · [Issues](https://github.com/reinconsole/rein/issues)

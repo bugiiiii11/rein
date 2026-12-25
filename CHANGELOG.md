@@ -4,6 +4,16 @@ Notable changes to the published `@reinconsole/*` packages: `core`, `sdk`, `gate
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-25
+
+The repository moved to the `reinconsole` GitHub organization. No API or behaviour change from `0.9.1`.
+
+### Changed
+
+- Every package: `repository`, `homepage` and `bugs` point at `github.com/reinconsole/rein`. Old links redirect.
+- `@reinconsole/mcp`: the MCP Registry name is `io.github.reinconsole/rein` (was `io.github.bugiiiii11/rein`). The npm package name and the `npx` command are unchanged.
+- Package READMEs state the current version and network status.
+
 ## [0.9.1] - 2026-12-19
 
 Dependency floor only; no API or behaviour change from `0.9.0`.

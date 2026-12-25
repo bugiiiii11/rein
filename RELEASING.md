@@ -8,7 +8,7 @@ one workflow file, running in the GitHub environment `release`, per package.
 
 ### GitHub (done 2026-09-23)
 
-Environment `release` at https://github.com/bugiiiii11/rein/settings/environments -- required
+Environment `release` at https://github.com/reinconsole/rein/settings/environments -- required
 reviewer `bugiiiii11`, deployment limited to branch `main` and tags `v*`.
 
 ### npmjs.com -- once per package, 12 times
@@ -25,7 +25,7 @@ Packages: `core`, `sdk`, `gate`, `policy-engine`, `graph`, `erc8004`, `mock-rail
    | Field | Value |
    |---|---|
    | Label | leave empty (optional) |
-   | Organization or user | `bugiiiii11` (five i's -- must match the repo URL in the sidebar) |
+   | Organization or user | `reinconsole` (the GitHub organization; it was `bugiiiii11` before the 2026-12 move) |
    | Repository | `rein` |
    | Workflow filename | `release.yml` (file name only, no `.github/workflows/` path) |
    | Environment name | `release` |

@@ -1295,7 +1295,7 @@ than letting a unit test agree with itself.
 
 ## The landing on Cloudflare Pages (S114)
 
-Project `rein` (`rein-7u7.pages.dev`), Git-connected to `bugiiiii11/rein`, branch `main`.
+Project `rein` (`rein-7u7.pages.dev`), Git-connected to `reinconsole/rein`, branch `main`.
 Framework preset None, build command EMPTY, root directory `apps/landing`, output `.`, env
 `SKIP_DEPENDENCY_INSTALL=1` (the folder has a `package.json`; nothing to install). `_headers`
 sets the security and content-type headers; Pages does clean URLs by itself. `404.html` must
@@ -1303,7 +1303,7 @@ exist: without it Pages answers any unknown path with `index.html` and status 20
 
 - **"This project is disconnected from your Git account"** = Pages builds the commit it was
   created on and then never sees a push. Fix on GitHub: Settings -> Applications -> Installed
-  GitHub Apps -> Cloudflare Workers and Pages -> repository access includes `bugiiiii11/rein`
+  GitHub Apps -> Cloudflare Workers and Pages -> repository access includes `reinconsole/rein`
   (installed on the account that OWNS the repo), then Pages -> Settings -> Build -> Git
   repository -> Manage.
 - `apps/landing` is inside Railway's watch patterns (only `*.md` is skipped), so a landing

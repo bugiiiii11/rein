@@ -1,8 +1,8 @@
 # @reinconsole/core
 
-Canonical [zod](https://zod.dev) schemas and shared types for **[Rein](https://github.com/bugiiiii11/rein)** — the control plane for AI agent payments. This package is the single source of truth for DB rows, API payloads, and SDK types across the whole stack.
+Canonical [zod](https://zod.dev) schemas and shared types for **[Rein](https://github.com/reinconsole/rein)** — the control plane for AI agent payments. This package is the single source of truth for DB rows, API payloads, and SDK types across the whole stack.
 
-> **Status: v0.3 — early open-source infrastructure, live on testnet.** APIs may change before 1.0. See the stack running live: [Rein console](https://app.reinconsole.com).
+> **Status: v0.9 — early open-source infrastructure, live on Base mainnet.** APIs may change before 1.0. See the stack running live: [Rein console](https://app.reinconsole.com).
 
 ## Install
 
@@ -41,4 +41,4 @@ const id = formatErc8004Id({
 | [`@reinconsole/mock-rails`](https://www.npmjs.com/package/@reinconsole/mock-rails) | Offline twin: mock facilitator, ledger, indexer |
 | [`@reinconsole/erc8004`](https://www.npmjs.com/package/@reinconsole/erc8004) | ERC-8004 identity + reputation registry integration |
 
-MIT © Rein contributors · [Repository](https://github.com/bugiiiii11/rein) · [Issues](https://github.com/bugiiiii11/rein/issues)
+MIT © Rein contributors · [Repository](https://github.com/reinconsole/rein) · [Issues](https://github.com/reinconsole/rein/issues)

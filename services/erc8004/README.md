@@ -1,8 +1,8 @@
 # @reinconsole/erc8004
 
-[ERC-8004](https://eips.ethereum.org/EIPS/eip-8004) registry integration for **[Rein](https://github.com/bugiiiii11/rein)** — on-chain agent identity and reputation. Reads identity facts from the ratified Identity Registry (an ERC-721; tokenId = the spec's agentId) and turns them into link facts for [`@reinconsole/graph`](https://www.npmjs.com/package/@reinconsole/graph); publishes Rein's graph-derived scores on-chain through the Reputation Registry's `giveFeedback`.
+[ERC-8004](https://eips.ethereum.org/EIPS/eip-8004) registry integration for **[Rein](https://github.com/reinconsole/rein)** — on-chain agent identity and reputation. Reads identity facts from the ratified Identity Registry (an ERC-721; tokenId = the spec's agentId) and turns them into link facts for [`@reinconsole/graph`](https://www.npmjs.com/package/@reinconsole/graph); publishes Rein's graph-derived scores on-chain through the Reputation Registry's `giveFeedback`.
 
-> **Status: v0.3 — early open-source infrastructure, live on testnet.** Verified against the real singleton deployments on Base Sepolia — including a live registration (agentId 7393) carrying its rein-score on-chain. APIs may change before 1.0.
+> **Status: v0.9 — early open-source infrastructure, live on testnet.** Verified against the real singleton deployments on Base Sepolia — including a live registration (agentId 7393) carrying its rein-score on-chain. APIs may change before 1.0.
 
 ## Install
 
@@ -32,4 +32,4 @@ import {
 
 Singleton deployment addresses ship as constants (`BASE_SEPOLIA_REGISTRY`, `IDENTITY_REGISTRY_MAINNET`, `BASE_SEPOLIA_REPUTATION`, …).
 
-MIT © Rein contributors · [Repository](https://github.com/bugiiiii11/rein) · [Issues](https://github.com/bugiiiii11/rein/issues)
+MIT © Rein contributors · [Repository](https://github.com/reinconsole/rein) · [Issues](https://github.com/reinconsole/rein/issues)

@@ -1,8 +1,8 @@
 # @reinconsole/signer
 
-The custody tier of **[Rein](https://github.com/bugiiiii11/rein)** — the control plane for AI agent payments. Wallet keys live in the signer and nowhere else; the agent holds a capped, expiring session token, and every [x402](https://www.x402.org) EIP-3009 signature is released only against an engine-signed **allow voucher for the exact transfer being signed** — verified offline, usable once.
+The custody tier of **[Rein](https://github.com/reinconsole/rein)** — the control plane for AI agent payments. Wallet keys live in the signer and nowhere else; the agent holds a capped, expiring session token, and every [x402](https://www.x402.org) EIP-3009 signature is released only against an engine-signed **allow voucher for the exact transfer being signed** — verified offline, usable once.
 
-> **Status: v0.3 — early open-source infrastructure, live on testnet.** APIs may change before 1.0. See it running: [Rein console](https://app.reinconsole.com).
+> **Status: v0.9 — early open-source infrastructure, live on testnet.** APIs may change before 1.0. See it running: [Rein console](https://app.reinconsole.com).
 
 ## Install
 
@@ -25,7 +25,7 @@ const signer = new SessionSigner({
 
 Pin `enginePublicKeyPem` from configuration you control, not from the engine's `GET /health` at boot:
 a key read from the server you are about to verify is trust on first use. The hosted engine's key is
-published in [SECURITY.md](https://github.com/bugiiiii11/rein/blob/main/SECURITY.md#the-hosted-engines-verification-key);
+published in [SECURITY.md](https://github.com/reinconsole/rein/blob/main/SECURITY.md#the-hosted-engines-verification-key);
 read `/health` only to refuse to start if it presents a different one.
 
 ```ts
@@ -59,4 +59,4 @@ Running the signer as its own process instead? `buildSignerServer` exposes `POST
 - **Durable when you want it.** Pass [`@reinconsole/store`](https://www.npmjs.com/package/@reinconsole/store)'s session store and grants, spend accounting, revocations and burned vouchers survive a restart. **Wallet private keys are deliberately never persisted** — re-register them at boot (KMS is the production answer).
 - **Refusals are typed.** Everything the signer declines throws `SignerError` with a `RefusalCode`, so the agent side can tell a cap breach from a stale voucher from a revoked session.
 
-MIT © Rein contributors · [Repository](https://github.com/bugiiiii11/rein) · [Issues](https://github.com/bugiiiii11/rein/issues)
+MIT © Rein contributors · [Repository](https://github.com/reinconsole/rein) · [Issues](https://github.com/reinconsole/rein/issues)

@@ -1,15 +1,15 @@
 {
   "name": "@reinconsole/store",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Rein persistence — Postgres-backed (embedded PGlite, or a network Postgres via DATABASE_URL) engine stores. Agents, policies, spend history, the signing key, and the hash-chained decision log survive restarts.",
   "license": "MIT",
-  "homepage": "https://github.com/bugiiiii11/rein#readme",
+  "homepage": "https://github.com/reinconsole/rein#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bugiiiii11/rein.git",
+    "url": "git+https://github.com/reinconsole/rein.git",
     "directory": "services/store"
   },
-  "bugs": "https://github.com/bugiiiii11/rein/issues",
+  "bugs": "https://github.com/reinconsole/rein/issues",
   "keywords": [
     "rein",
     "x402",
