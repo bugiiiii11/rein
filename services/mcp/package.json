@@ -56,7 +56,7 @@
     "clean": "rimraf dist .turbo"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@reinconsole/core": "workspace:^",
     "@reinconsole/sdk": "workspace:^",
     "@reinconsole/x402-rails": "workspace:^",
@@ -66,8 +66,8 @@
     "@reinconsole/policy-engine": "workspace:*",
     "@types/node": "^22.10.0",
     "tsup": "^8.3.5",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.2",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
   }
 }
